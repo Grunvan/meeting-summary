@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Краткое резюме встречи и список задач из текста разговора.">
+  <title>Итоги встречи</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4.5h9l3 3V20H6zM9 10h6M9 14h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Итоги встречи</a>
+      <span class="topnote">Текст не сохраняется на сервере</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">После обсуждения</p>
+      <h1>О чём договорились<br class="desktop-break"> и кто что делает</h1>
+      <p class="lead">Вставьте расшифровку или заметки со встречи. Приложение подготовит краткое резюме и выделит задачи, ответственных и сроки.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-head">
+          <div class="heading"><span class="number">01</span><h2 id="input-title"><label for="meeting">Текст встречи</label></h2></div>
+          <button class="text-button" id="clear" type="button" hidden>Очистить</button>
+        </div>
+        <form id="form" novalidate>
+          <textarea id="meeting" name="meeting" rows="12" placeholder="Вставьте сюда текст встречи…" aria-describedby="input-hint input-error count"></textarea>
+          <div id="input-error" class="input-error" role="alert" hidden></div>
+          <div class="meta"><span id="input-hint">Расшифровка, протокол или короткие заметки</span><span id="count">0 / 30 000</span></div>
+
+          <div class="examples">
+            <span>Попробовать пример:</span>
+            <button type="button" class="chip" data-example="0">План релиза</button>
+            <button type="button" class="chip" data-example="1">Без задач</button>
+          </div>
+
+          <div class="form-footer">
+            <button class="primary" id="submit" type="submit"><span id="submit-label">Подвести итоги</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="shortcut"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel result-panel" id="result-panel" aria-labelledby="result-title" aria-busy="false">
+        <div class="panel-head">
+          <div class="heading"><span class="number">02</span><h2 id="result-title">Результат</h2></div>
+          <div class="result-actions" id="actions" hidden>
+            <button type="button" class="secondary" id="copy">Скопировать</button>
+          </div>
+        </div>
+
+        <div id="empty" class="state empty">
+          <div class="illustration" aria-hidden="true">
+            <div class="paper"><span></span><span></span><div class="line"><i></i><b></b></div><div class="line"><i></i><b></b></div></div>
+          </div>
+          <h3>Здесь появятся итоги встречи</h3>
+          <p>Резюме и список задач будут показаны отдельно. Ответственные и сроки указываются, только если о них говорили на встрече.</p>
+        </div>
+
+        <div id="loading" class="state" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <h3>Разбираем текст встречи</h3>
+          <p>Выделяем основные договорённости и следующие шаги. Обычно это занимает несколько секунд.</p>
+          <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <div id="failure" class="state failure" hidden role="alert">
+          <div class="failure-icon" aria-hidden="true">!</div>
+          <h3>Не удалось обработать встречу</h3>
+          <p id="failure-message"></p>
+          <button type="button" class="primary retry" id="retry">Повторить</button>
+          <small>Введённый текст сохранён в поле.</small>
+        </div>
+
+        <div id="result" hidden>
+          <p id="stale" class="stale" hidden>Текст встречи изменился. Запустите обработку заново, чтобы обновить итоги.</p>
+          <section class="summary-block" aria-labelledby="summary-title">
+            <h3 id="summary-title">Краткое резюме</h3>
+            <p id="summary"></p>
+          </section>
+          <section class="tasks-block" aria-labelledby="tasks-title">
+            <div class="tasks-heading"><h3 id="tasks-title">Задачи</h3><span id="task-count" class="count-badge"></span></div>
+            <ol id="tasks" class="tasks"></ol>
+            <p id="no-tasks" class="no-tasks" hidden>На встрече не обсуждали задачи.</p>
+          </section>
+        </div>
+        <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section class="privacy">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <p>Текст отправляется языковой модели только для обработки. Приложение не хранит историю встреч. Перед тем как делиться итогами, сверьте их с исходным разговором.</p>
+    </section>
+  </main>
+</body>
+</html>
